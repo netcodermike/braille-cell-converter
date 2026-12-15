@@ -20,5 +20,104 @@
         6
       ]
     ]
-  }
+  },
+  "edge_cases": [
+    {
+      "name": "UTF-8 with BOM and eight-dot encoding",
+      "encoding": "utf-8-sig",
+      "input": {
+        "dotCount": 8,
+        "cells": [
+          [
+            8,
+            7
+          ],
+          [
+            1,
+            4,
+            8
+          ],
+          []
+        ]
+      },
+      "expected": {
+        "text": "\u28c0\u2889\u2800",
+        "cells": [
+          [
+            7,
+            8
+          ],
+          [
+            1,
+            4,
+            8
+          ],
+          []
+        ],
+        "codePoints": [
+          "U+28C0",
+          "U+2889",
+          "U+2800"
+        ]
+      }
+    },
+    {
+      "name": "eight-dot decoding",
+      "input": {
+        "dotCount": 8,
+        "text": "\u28ff\u2840"
+      },
+      "expected": {
+        "cells": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          [
+            7
+          ]
+        ],
+        "codePoints": [
+          "U+28FF",
+          "U+2840"
+        ]
+      }
+    },
+    {
+      "name": "six-dot mode rejects dot seven",
+      "input": {
+        "text": "\u2840"
+      },
+      "error": "up to 6 dots"
+    },
+    {
+      "name": "duplicate dots are rejected",
+      "input": {
+        "dotCount": 8,
+        "cells": [
+          [
+            7,
+            7
+          ]
+        ]
+      },
+      "error": "cannot repeat"
+    },
+    {
+      "name": "unsupported dot count",
+      "input": {
+        "dotCount": 7,
+        "cells": [
+          []
+        ]
+      },
+      "error": "must be 6 or 8"
+    }
+  ]
 }
